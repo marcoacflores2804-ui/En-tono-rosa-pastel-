@@ -36,6 +36,7 @@ const CREPE_RECIPES={
 "Candy Crush":["nutella","queso crema","plátano","fresa"],"Candy Única":["nutella","plátano","fresa","durazno"],"Chocolatito":["queso crema","fresa","durazno"],"Fusión de Fresas":["nutella","fresa","nuez"],"Dulce Chocolate":["nutella","plátano","nuez"],"La Noqueadora":["lechera","cajeta","durazno","plátano"],"Delicia Frutal":["queso crema","nutella","fresa","durazno"],"Rosa":["queso crema","mermelada de fresa","fresas","durazno"],"La Quemada":["cajeta","nuez","queso crema"]};
 function customCrepePrice(item){const selected=(item.custom_ingredients||[]).map(x=>String(x).toLowerCase().trim());if(selected.length<1||selected.length>12)return null;let bestSpecial=0,bestHouse=0;for(const [name,ingredients] of Object.entries(CREPE_RECIPES)){const overlap=ingredients.filter(x=>selected.includes(x)).length;if(PRICE_BOOK.get(name)===115)bestSpecial=Math.max(bestSpecial,overlap);else bestHouse=Math.max(bestHouse,overlap)}return bestSpecial>=3?115:bestHouse>=3?100:90;}
 function expectedPrice(item){
+ if(item.name==="Crepa personalizada") return customCrepePrice(item);
  if(PRICE_BOOK.has(item.name)) return PRICE_BOOK.get(item.name);
  const name=String(item.name||"");
  if(!name.startsWith("Fresas con crema - ")) return null;
