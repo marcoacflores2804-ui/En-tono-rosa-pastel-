@@ -1,0 +1,13 @@
+{
+  "appId": "mx.com.entonorosa.app",
+  "appName": "En Tono Rosa Pastel",
+  "webDir": "public",
+  "server": {
+    "url": "https://en-tono-rosa-pastel-8hfp.onrender.com",
+    "cleartext": false,
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
