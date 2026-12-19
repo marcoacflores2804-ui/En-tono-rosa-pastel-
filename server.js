@@ -33,8 +33,11 @@ const PRICE_BOOK=new Map([
 ]);
 function expectedPrice(item){
  if(PRICE_BOOK.has(item.name)) return PRICE_BOOK.get(item.name);
- const fresh=String(item.name||"").match(/^Fresas con crema - .+ \\((12 oz|1\\/2 litro|1 litro)\\)$/);
- if(fresh) return fresh[1]==="12 oz"?60:fresh[1]==="1/2 litro"?90:180;
+ const name=String(item.name||"");
+ if(!name.startsWith("Fresas con crema - ")) return null;
+ if(name.endsWith("(12 oz)")) return 60;
+ if(name.endsWith("(1/2 litro)")) return 90;
+ if(name.endsWith("(1 litro)")) return 180;
  return null;
 }
 app.get("/api/health",async(req,res)=>{try{await q("SELECT 1");res.json({ok:true,database:true})}catch{res.status(503).json({ok:false,database:false})}});
