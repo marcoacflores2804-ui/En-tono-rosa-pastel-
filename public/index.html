@@ -57,4 +57,5 @@ async function settingsView(){let s=await api("/settings");$("view").innerHTML='
 async function saveSettings(){let data={business_name:$("bname").value,business_address:$("baddress").value};let f=$("logo").files[0];if(f)data.logo_data=await new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(f)});try{await api("/settings",{method:"PUT",body:JSON.stringify(data)});alert("Configuración guardada.")}catch(e){alert(e.message)}}
 async function auditView(){let a=await api("/audit");$("view").innerHTML='<div class="panel"><h2>Registro de actividad</h2>'+a.map(x=>'<div class="line"><b>'+esc(x.name||"Sistema")+'</b> · '+esc(x.action)+'<div class="muted">'+new Date(x.created_at).toLocaleString("es-MX")+' · '+esc(JSON.stringify(x.details))+'</div></div>').join("")+'</div>'}
 (async()=>{if(token){try{me=(await api("/me")).user;await startApp()}catch{logout();await checkSetup()}}else await checkSetup()})();
+if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js").catch(()=>{});}
 </script></body></html>
