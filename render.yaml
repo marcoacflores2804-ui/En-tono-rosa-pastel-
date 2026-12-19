@@ -3,6 +3,7 @@ services:
     name: en-tono-rosa-pastel
     runtime: node
     plan: free
+    region: ohio
     buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /api/health
