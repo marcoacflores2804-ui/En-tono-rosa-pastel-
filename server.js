@@ -1,6 +1,6 @@
 const express=require("express"),helmet=require("helmet"),rateLimit=require("express-rate-limit"),bcrypt=require("bcryptjs"),jwt=require("jsonwebtoken"),{Pool}=require("pg"),path=require("path");
 const app=express();app.use(helmet({contentSecurityPolicy:false}));app.use(express.json({limit:"1mb"}));app.use(express.static(path.join(__dirname,"public")));
-const pool=new Pool({connectionString:process.env.DATABASE_URL,ssl:process.env.DATABASE_URL?.includes("render.com")?{rejectUnauthorized:false}:undefined});
+const pool=new Pool({connectionString:process.env.DATABASE_URL,ssl:process.env.DATABASE_URL?.includes("render.com")||process.env.DATABASE_URL?.includes("neon.tech")?{rejectUnauthorized:false}:undefined});
 const secret=process.env.SESSION_SECRET;if(!secret)console.warn("SESSION_SECRET no configurado");
 const q=(s,p=[])=>pool.query(s,p),money=n=>Math.round(Number(n||0)*100)/100;
 const schema=`
